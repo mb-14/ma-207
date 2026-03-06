@@ -37,7 +37,11 @@ Exercise "06.1 Proving a conjunction."
   Assume: (ha : a > 0)
   Conclusion: 2*a > 0 ∧ (a^2)^2 > 0
 Proof:
-  sorry
+  Let's first prove that 2*a > 0
+  Since a > 0 we conclude that 2*a > 0
+  Let's now prove that (a^2)^2 > 0
+  Since a > 0 we get H : a^2 > 0
+  Since a^2 > 0 we conclude that (a^2)^2 > 0
 QED
 
 /-
@@ -108,7 +112,10 @@ Exercise "06.2 Using a conjunction"
   Assume: (hab : a ≤ b ∧ b ≤ 1)
   Conclusion: a ≤ 1
 Proof:
-  sorry
+  Since a ≤ b ∧ b ≤ 1 we get ha: a ≤ b and hb: b ≤ 1
+  Calc
+    a ≤ b since a ≤ b
+    _ ≤ 1 since b ≤ 1
 QED
 
 Exercise "06.3 Using a conjunction"
@@ -116,7 +123,10 @@ Exercise "06.3 Using a conjunction"
   Assume: (hab : 0 ≤ b ∧ a ≤ 1)
   Conclusion: a*b ≤ b
 Proof:
-  sorry
+  Since 0 ≤ b ∧ a ≤ 1 we get ha: 0 ≤ b and hb: a ≤ 1
+  Calc
+    a*b ≤ 1*b since a ≤ 1 and 0 ≤ b
+    _   ≤ b by computation
 QED
 
 /-
@@ -161,7 +171,8 @@ Exercise "06.4 Using a lemma from the database whose conclusion is a
   Assume: (hx : x ≥ max a b) (ha : a ≥ 1)
   Conclusion: x ≥ 1
 Proof:
-  sorry
+  Since x ≥ max a b we get ha': x ≥ a
+  Since a ≥ 1 and x ≥ a we conclude that x ≥ 1
 QED
 
 /-
@@ -194,7 +205,14 @@ Exercise "06.5 Divisibility and gcd"
   Assume:
   Conclusion: a ∣ b ⇔ gcd a b = a
 Proof:
-  sorry
+  Let's first prove that a ∣ b ⇒ gcd a b = a
+  Assume h : a ∣ b
+  Since a ∣ b and a ∣ a we get h' : gcd a b ∣ a
+  Since a ∣ a and a ∣ b we get h'' : a ∣ gcd a b
+  Since gcd a b ∣ a and a ∣ gcd a b we conclude that gcd a b = a
+  Let's now prove that gcd a b = a ⇒ a ∣ b
+  Assume h : gcd a b = a
+  Since gcd a b = a and gcd a b ∣ b we conclude that a ∣ b
 QED
 
 /-
@@ -212,6 +230,17 @@ Exercise "06.6 A characterization of the identity function"
   Assume: (h : f is non-decreasing) (h' : ∀ x, f (f x) = x)
   Conclusion: ∀ x, f x = x
 Proof:
-  sorry
+  Since f is non-decreasing we get h'' : ∀ x y, x ≤ y ⇒ f x ≤ f y
+  Fix x : ℝ
+  We discuss depending on whether f x ≤ x or x ≤ f x
+  Assume h1 : f x ≤ x
+  Since f (f x) = x we get h2 : x ≤ f (f x)
+  Since f is non-decreasing and f x ≤ x we get h3 : f (f x) ≤ f x
+  Since x ≤ f (f x) and f (f x) ≤ f x we get h4 : x ≤ f x
+  Since f x ≤ x and x ≤ f x we conclude that f x = x
+  Assume h1 : x ≤ f x
+  Since f (f x) = x we get h5 : f (f x) ≤  x
+  Since f is non-decreasing and x ≤ f x we get h6 : f x ≤ f (f x)
+  Since f (f x) ≤ x and f x ≤ f (f x) we get h7 : f x ≤ x
+  Since x ≤ f x and f x ≤ x we conclude that f x = x
 QED
-

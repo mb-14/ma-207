@@ -65,7 +65,16 @@ Exercise "07.1 If u is constant with value l, then u tends to l"
   Assume:
   Conclusion: (∀ n, u n = l) ⇒ u tends to l
 Proof:
-  sorry
+  Assume h_const : ∀ n, u n = l
+  Fix ε : ℝ
+  Assume ε_pos : ε > 0
+  Let's prove that ∃ N, ∀ n ≥ N, |u n - l| ≤ ε
+  Let's prove that 0 works
+  Fix n ≥ 0
+  Calc
+    |u n - l| = |l - l|        from h_const
+    _         = 0              by computation
+    _         ≤ ε              from ε_pos
 QED
 
 /-
@@ -92,7 +101,13 @@ Exercise "07.2 If u tends to some strictly positive l, then u n ≥ l/2 for larg
   Assume: (hl : l > 0)
   Conclusion: (u tends to l) ⇒ ∃ N, ∀ n ≥ N, u n ≥ l/2
 Proof:
-  sorry
+  Assume hu : u tends to l
+  Since u tends to l and l/2 > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ l/2
+  Let's prove that N₁ works
+  Fix N ≥ N₁
+  Since ∀ n ≥ N₁, |u n - l| ≤ l/2 and N ≥ N₁ we get hN₁' : |u N - l| ≤ l/2
+  Since |u N - l| ≤ l/2 we get h₁: -(l/2) ≤ u N - l and h₂: u N - l ≤ l/2
+  We conclude by h₁
 QED
 
 /-
@@ -111,7 +126,21 @@ Exercise "07.3 If u tends to l and v tends to l', then u+v tends to l+l'"
   Assume: (hu : u tends to l) (hv : v tends to l')
   Conclusion: (u + v) tends to (l + l')
 Proof:
-  sorry
+  Fix ε > 0
+  Since ε/2 > 0 and u tends to l we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε/2
+  Since ε/2 > 0 and v tends to l' we get N₂ such that hN₂ : ∀ n ≥ N₂, |v n - l'| ≤ ε/2
+  Let's prove that max N₁ N₂ works
+  Fix N ≥ max N₁ N₂
+  Since N ≥ max N₁ N₂ we get hN₁' : N ≥ N₁ and hN₂' : N ≥ N₂
+  Since ∀ n ≥ N₁, |u n - l| ≤ ε/2 and N ≥ N₁ we get hN₁'' : |u N - l| ≤ ε/2
+  Since ∀ n ≥ N₂, |v n - l'| ≤ ε/2 and N ≥ N₂ we get hN₂'' : |v N - l'| ≤ ε/2
+  Calc
+    |(u + v) N - (l + l')| = |u N + v N - (l + l')|            by computation
+    _                     = |(u N - l) + (v N - l')|          by computation
+    _                     ≤ |u N - l| + |v N - l'|            by computation
+    _                     ≤ ε/2 + |v N - l'|                  from hN₁''
+    _                     ≤ ε/2 + ε/2                          from hN₂''
+    _                     = ε                                  by computation
 QED
 
 Exercise "07.4 The squeeze theorem"
@@ -120,7 +149,24 @@ Exercise "07.4 The squeeze theorem"
                (h : ∀ n, u n ≤ v n) (h' : ∀ n, v n ≤ w n)
   Conclusion: v tends to l
 Proof:
-  sorry
+  Let's prove that ∀ ε > 0, ∃ N, ∀ n ≥ N, |v n - l| ≤ ε
+  Fix ε > 0
+  Since u tends to l and ε > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε
+  Since w tends to l and ε > 0 we get N₂ such that hN₂ : ∀ n ≥ N₂, |w n - l| ≤ ε
+  Let's prove that max N₁ N₂ works
+  Fix N ≥ max N₁ N₂
+  Since N ≥ max N₁ N₂ we get hN₁' : N ≥ N₁ and hN₂' : N ≥ N₂
+  Since ∀ n ≥ N₁, |u n - l| ≤ ε and N ≥ N₁ we get hN₁'' : |u N - l| ≤ ε
+  Since ∀ n ≥ N₂, |w n - l| ≤ ε and N ≥ N₂ we get hN₂'' : |w N - l| ≤ ε
+  Let's prove that |v N - l| ≤ ε
+  Let's first prove that -ε ≤ v N - l
+  Calc
+    v N - l ≥ u N - l since ∀ n, u n ≤ v n
+    _       ≥ -ε      since |u N - l| ≤ ε
+  Let's now prove that v N - l ≤ ε
+  Calc
+    v N - l ≤ w N - l since ∀ n, v n ≤ w n
+    _       ≤ ε      since |w N - l| ≤ ε
 QED
 
 Exercise "07.5 The last inequality in the definition of limits can be replaced
@@ -129,7 +175,23 @@ Exercise "07.5 The last inequality in the definition of limits can be replaced
   Assume:
   Conclusion: (u tends to l) ⇔ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
 Proof:
-  sorry
+  Let's first prove that (u tends to l) ⇒ ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
+  Assume hu : u tends to l
+  Fix ε > 0
+  Since u tends to l and ε/2 > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε/2
+  Let's prove that N₁ works
+  Fix N ≥ N₁
+  Calc
+    |u N - l| ≤ ε/2 since N ≥ N₁ and ∀ n ≥ N₁, |u n - l| ≤ ε/2
+    _       < ε     since ε > 0
+  Let's now prove that (∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε) ⇒ (u tends to l)
+  Assume h_strict : ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε
+  Fix ε > 0
+  Since ∀ ε > 0, ∃ N, ∀ n ≥ N, |u n - l| < ε and ε > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| < ε
+  Let's prove that N₁ works
+  Fix N ≥ N₁
+  Since ∀ n ≥ N₁, |u n - l| < ε and N ≥ N₁ we get hN₁' : |u N - l| < ε
+  Since |u N - l| < ε we conclude that |u N - l| ≤ ε
 QED
 
 /-
@@ -150,7 +212,19 @@ Exercise "07.6 A sequence u admits at most one limit."
   Assume: (hl : u tends to l) (hl' : u tends to l')
   Conclusion: l = l'
 Proof:
-  sorry
+  It suffices to prove that ∀ ε > 0, |l - l'| ≤ ε
+  Fix ε > 0
+  Since u tends to l and ε/2 > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |u n - l| ≤ ε/2
+  Since u tends to l' and ε/2 > 0 we get N₂ such that hN₂ : ∀ n ≥ N₂, |u n - l'| ≤ ε/2
+  Since  ∀ n ≥ N₁, |u n - l| ≤ ε/2 and max N₁ N₂ ≥ N₁ we get hN₁' : |u (max N₁ N₂) - l| ≤ ε/2
+  Since  ∀ n ≥ N₂, |u n - l'| ≤ ε/2 and max N₁ N₂ ≥ N₂ we get hN₂' : |u (max N₁ N₂) - l'| ≤ ε/2
+  Calc
+    |l - l'| = |l - u (max N₁ N₂) + u (max N₁ N₂) - l'|          by computation
+    _       ≤ |l - u (max N₁ N₂)| + |u (max N₁ N₂) - l'|         by computation
+    _      = |u (max N₁ N₂) - l| + |u (max N₁ N₂) - l'|          by computation
+    _      ≤ ε/2 + |u (max N₁ N₂) - l'|                          from hN₁'
+    _      ≤ ε/2 + ε/2                                           from hN₂'
+    _      = ε                                                   by computation
 QED
 
 /-
@@ -162,5 +236,24 @@ Exercise "07.7 Every non-decreasing sequence having a supremum tends to this sup
   Assume: (h : M is the supremum of u) (h' : u is non-decreasing)
   Conclusion: u tends to M
 Proof:
-  sorry
+  Fix ε : ℝ
+  Assume ε_pos : ε > 0
+  Since M is the supremum of u we get (h_inf:  ∀ (n : ℕ), u n ≤ M) and
+    (h_sup: ∀ ε > 0, ∃ (n₀ : ℕ), u n₀ ≥ M - ε)
+  Since ∀ ε > 0, ∃ n₀, u n₀ ≥ M - ε and ε > 0 we get n₀ such that h_n0 : u n₀ ≥ M - ε
+  Let's prove that n₀ works
+  Fix N ≥ n₀
+  Since ∀ n, u n ≤ M we get h1 : u N ≤ M
+  Let's first prove that -(ε) ≤ u N - M
+  Since u is non-decreasing and N ≥ n₀ we get h2 : u N ≥ u n₀
+  Calc
+    u N - M ≥ u n₀ - M    from h2
+    _       ≥ M - ε - M    from h_n0
+    _       = -ε            by computation
+  Let's now prove that u N - M ≤ ε
+  Calc
+    u N - M ≤ M - M        from h1
+    _       = 0            by computation
+    _       < ε            from ε_pos
+
 QED

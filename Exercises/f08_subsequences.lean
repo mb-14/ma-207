@@ -65,7 +65,20 @@ Exercise-lemma extraction_superieur
   Assume: (h : φ is an extraction)
   Conclusion: ∀ N N', ∃ n ≥ N', φ n ≥ N
 Proof:
-  sorry
+  Fix N N'
+  We discuss depending on whether N' < N or N' ≥ N
+  Assume h4: N' < N
+  It suffices to prove that ∃ n, n ≥ N' ∧ φ n ≥ N
+  Let's prove that N works
+  Since φ is an extraction we get h5 : N ≤ φ N
+  Since N' < N we get h6 : N' ≤ N
+  Since N ≤ φ N and N' ≤ N we conclude that N ≥ N' ∧ φ N ≥ N
+  Assume h1 : N' ≥ N
+  It suffices to prove that ∃ n, n ≥ N' ∧ φ n ≥ N
+  Let's prove that N' works
+  Since φ is an extraction we get h2 : N' ≤ φ N'
+  Since N' ≥ N and N' ≤ φ N' we get h3 : N ≤ φ N'
+  Since N' ≥ N' and N ≤ φ N' we conclude that N' ≥ N' ∧ φ N' ≥ N
 QED
 
 /-
@@ -85,7 +98,19 @@ Exercise-lemma cluster_pt_values
   Assume: (hyp : a is a cluster point of u)
   Conclusion: ∀ ε > 0, ∀ N, ∃ n ≥ N, |u n - a| ≤ ε
 Proof:
-  sorry
+  Fix ε : ℝ
+  Assume ε_pos : ε > 0
+  Since a is a cluster point of u we get φ such that hφ : φ is an extraction and hφ' : (u ∘ φ) tends to a
+  Since (u ∘ φ) tends to a and ε > 0 we get N₁ such that hN₁ : ∀ n ≥ N₁, |(u ∘ φ) n - a| ≤ ε
+  Fix P : ℕ
+  Since φ is an extraction we get h: ∃ R ≥ N₁, φ R ≥ P
+  Since ∃ R ≥ N₁, φ R ≥ P we get R such that hR : R ≥ N₁ and hR' : φ R ≥ P
+  It suffices to prove that ∃ n, n ≥ P ∧ |u n - a| ≤ ε
+  Let's prove that φ R works
+  It suffices to prove that φ R ≥ P ∧ |u (φ R) - a| ≤ ε
+  Since R ≥ N₁ and ∀ n ≥ N₁, |(u ∘ φ) n - a| ≤ ε we get hN₁' : |(u ∘ φ) R - a| ≤ ε
+  Since |(u ∘ φ) R - a| ≤ ε we get hN₁'' : |u (φ R) - a| ≤ ε
+  Since φ R ≥ P and |u (φ R) - a| ≤ ε we conclude that φ R ≥ P ∧ |u (φ R) - a| ≤ ε
 QED
 
 Exercise-lemma limit_extraction_of_limit
@@ -94,7 +119,17 @@ Exercise-lemma limit_extraction_of_limit
   Assume: (h : u tends to l) (hφ : φ is an extraction)
   Conclusion:  u ∘ φ tends to l
 Proof:
-  sorry
+  Fix ε : ℝ
+  Assume ε_pos : ε > 0
+  Since u tends to l and ε > 0 we get N such that hN : ∀ n ≥ N, |u n - l| ≤ ε
+  It suffices to prove that ∃ N, ∀ n ≥ N, |(u ∘ φ) n - l| ≤ ε
+  Let's prove that N works
+  Fix n : ℕ
+  Assume hn : n ≥ N
+  Since φ is an extraction we get hφn : n ≤ φ n
+  Since n ≥ N and n ≤ φ n we get hφn' : φ n ≥ N
+  Since ∀ n ≥ N, |u n - l| ≤ ε and φ n ≥ N we get hN' : |u (φ n) - l| ≤ ε
+  Since |u (φ n) - l| ≤ ε we conclude that |(u ∘ φ) n - l| ≤ ε
 QED
 
 Exercise-lemma cluster_pt_lim
@@ -103,7 +138,9 @@ Exercise-lemma cluster_pt_lim
   Assume: (hl : u tends to l) (ha : a is a cluster point of u)
   Conclusion: a = l
 Proof:
-  sorry
+  Since a is a cluster point of u we get φ such that hφ : φ is an extraction and hφ' : (u ∘ φ) tends to a
+  Since u tends to l and φ is an extraction we get hφ'' : (u ∘ φ) tends to l
+  Since (u ∘ φ) tends to a and (u ∘ φ) tends to l we conclude that a = l
 QED
 
 /-

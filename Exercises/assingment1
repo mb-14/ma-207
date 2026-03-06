@@ -1,0 +1,120 @@
+Exercise "01.1 Purely algebraic computation that looks less easy"
+  Given: (a b : ℝ)
+  Assume:
+  Conclusion: (a + b)^3 + (a - b)^3 = 6*a*b^2 + 2*a^3
+Proof:
+  We compute
+QED
+
+
+Exercise "01.2 Computation in two steps, using an assumption."
+  Given: (a b : ℝ)
+  Assume: (ha : a = -b)
+  Conclusion: b + b*(a + b) = b
+Proof:
+  Calc
+    b + b*(a + b) = b + b*(-b + b) since a = -b
+    _             = b              by computation
+QED
+
+Exercise "01.3 Computation in four steps, using an assumption."
+  Given: (a b c : ℝ)
+  Assume: (h : a = -b) (h' : b + c = 0)
+  Conclusion: b*(a - c) = 0
+Proof:
+  Calc
+    b*(a - c) = b*(-b - c)   since a = -b
+    _         = b*(-(b + c)) by computation
+    _         = b*-0          since b + c = 0
+    _         = 0             by computation
+QED
+
+
+Exercise "01.4 Inequality"
+  Given: (a b : ℝ)
+  Assume: (h : b ≤ a)
+  Conclusion: a + b ≤ 2*a
+Proof:
+  Calc
+    a + b <= a + a since b <= a
+    _     = 2*a    by computation
+QED
+
+Exercise "01.5 Inequality"
+  Given: (a b : ℝ)
+  Assume: (h : a + b ≤ 3)
+  Conclusion: 2*a + b ≤ a + 3
+Proof:
+  Calc
+    2*a + b = a + a + b by computation
+    _       <= a + 3 since a + b <= 3
+QED
+
+Exercise "01.6 Inequalities and strict inequalities"
+  Given: (a b : ℝ)
+  Assume: (h : 2*a + b ≤ 3) (hb : a < 5)
+  Conclusion: 3*a + b < 8
+Proof:
+  Calc
+    3*a + b = a + 2*a + b by computation
+    _       <= a + 3 since 2*a + b <= 3
+    _       < 5 + 3 since a < 5
+    _       = 8 by computation
+QED
+
+
+Exercise "01.7 Inequality with two justification items"
+  Given: (a b : ℝ)
+  Assume: (h : a + b ≤ 2) (h' : a ≥ 0)
+  Conclusion: a*(a + b) + a ≤ 3*a
+Proof:
+  Calc
+    a*(a + b) + a <= a*2 + a since a + b <= 2 and a >= 0
+    _ = 3*a by computation
+QED
+
+
+Exercise "02.1 The function that maps `x` to `x³` is odd."
+  Given:
+  Assume:
+  Conclusion: (fct x ↦ x^3) is odd
+Proof:
+  Fix x: ℝ
+  Let's prove that (-x)^3 = - x^3
+  We compute
+QED
+
+
+Exercise "02.2 Specializing a parity assumption to create an intermediate fact."
+  Given: (f : ℝ → ℝ)
+  Assume: (hf : f is odd)
+  Conclusion: f (-3) = -f 3
+Proof:
+  Since f is odd we conclude that f (-3) = -f 3
+QED
+
+Exercise "02.3 Precomposing by an even function leads to an even function."
+  Given: (f g : ℝ → ℝ)
+  Assume: (hf : f is even)
+  Conclusion: (g ∘ f) is even
+Proof:
+  Fix x₀
+  Calc
+    (g ∘ f) (-x₀) = g (f (-x₀)) by computation
+    _             = g (f x₀)       since f is even
+    _             = (g ∘ f) x₀    by computation
+QED
+
+
+Exercise "02.4 Any composition of odd functions is odd."
+  Given: (f g : ℝ → ℝ)
+  Assume: (hf : f is odd) (hg : g is odd)
+  Conclusion: (g ∘ f) is odd
+Proof:
+  Fix x₀
+  Calc
+    (g ∘ f) (-x₀) = g (f (-x₀)) by computation
+    _             = g (- f (x₀)) since f is odd
+    _             = - g (f (x₀))  since g is odd
+    _             = - (g ∘ f) x₀ by computation
+QED

@@ -90,7 +90,7 @@ Exercise "04.1 Using an implication"
   Assume: (h : x ≠ 0)
   Conclusion: |x| > 0
 Proof:
-  sorry
+  Since x ≠ 0 → |x| > 0 and x ≠ 0 we conclude that |x| > 0
 QED
 
 /-
@@ -136,7 +136,8 @@ Exercise "04.2 Chaining implications, using your favorite style."
   Assume: (ha : a ≠ 0)
   Conclusion: |a|^2 > 0
 Proof:
-  sorry
+  Since |a| > 0 → |a|^2 > 0 it suffices to prove that |a| > 0
+  Since a ≠ 0 -> |a| > 0 and a ≠ 0 we conclude that |a| > 0
 QED
 
 /-
@@ -150,7 +151,8 @@ Exercise "04.3 Chaining implications, in the other style"
   Assume: (ha : a ≠ 0)
   Conclusion: |a|^2 > 0
 Proof:
-  sorry
+  Since a ≠ 0 → |a| > 0 and a ≠ 0 we get ha': |a| > 0
+  Since |a| > 0 → |a|^2 > 0 and |a| > 0 we conclude that |a|^2 > 0
 QED
 
 /-
@@ -235,7 +237,9 @@ Exercise "04.4 Proving an implication"
   Assume:
   Conclusion: a > 0 ⇒ (a^2)^2 > 0
 Proof:
-  sorry
+  Assume ha: a > 0
+  Since a > 0 we get ha2: a^2 > 0
+  Since a^2 > 0 we conclude that (a^2)^2 > 0
 QED
 
 
@@ -287,7 +291,10 @@ Exercise "04.5 The composition of a non-decreasing and a non-increasing function
   Assume: (hf : f is non-decreasing) (hg : g is non-increasing)
   Conclusion: (g ∘ f) is non-increasing
 Proof:
-  sorry
+  Fix x₁ x₂
+  Assume h: x₁ ≤ x₂
+  Since f is non-decreasing and x₁ ≤ x₂ we get H: f x₁ ≤ f x₂
+  Since g is non-increasing and f x₁ ≤ f x₂ we conclude that g (f x₁) ≥ g (f x₂)
 QED
 
 /-
@@ -300,7 +307,10 @@ Exercise "04.6 A composition of injective functions is injective."
   Assume: (hf : f is injective) (hg : g is injective)
   Conclusion: g ∘ f is injective
 Proof:
-  sorry
+  Fix x y
+  Assume h: (g ∘ f) x = (g ∘ f) y
+  Since g is injective and (g ∘ f) x = (g ∘ f) y we get H: f x = f y
+  Since f is injective and f x = f y we conclude that x = y
 QED
 
 Exercise "04.7 If a composition is injective then the first applied function is
@@ -309,7 +319,11 @@ Exercise "04.7 If a composition is injective then the first applied function is
   Assume:
   Conclusion: g ∘ f is injective ⇒ f is injective
 Proof:
-  sorry
+  Assume h: g ∘ f is injective
+  Fix x y
+  Assume h2: f x = f y
+  Since f x = f y we get h3: g (f x) = g (f y)
+  Since g (f x) = g (f y ) and  g ∘ f is injective we conclude that x = y
 QED
 
 /-
@@ -345,7 +359,8 @@ Exercise "04.8 Using one of the implications from an equivalence"
   Assume: (h : P ⇔ R) (h' : R)
   Conclusion: P
 Proof:
-  sorry
+  Since P ↔ R we get H: R → P
+  Since R → P and R we conclude that P
 QED
 
 Exercise "04.9 Using one of the implications from an equivalence. A more complex case."
@@ -353,7 +368,10 @@ Exercise "04.9 Using one of the implications from an equivalence. A more complex
   Assume: (hPR : P ⇔ R) (hQRS : (Q ⇒ R) ⇒ S)
   Conclusion: (Q ⇒ P) ⇒ S
 Proof:
-  sorry
+ Since P ↔ R we get h1: (Q ⇒ P) ⇒ (Q ⇒ R)
+ Assume h2: Q ⇒ P
+ Since (Q ⇒ P) ⇒ (Q ⇒ R) and Q ⇒ P we get h3: Q ⇒ R
+ Since (Q ⇒ R) ⇒ S and Q ⇒ R we conclude that S
 QED
 
 /-
@@ -380,7 +398,19 @@ Exercise "04.10 Numbers divided by zero."
   Assume:
   Conclusion: 0 ∣ a ⇔ a = 0
 Proof:
-  sorry
+  Let's first prove that 0 ∣ a → a = 0
+  Assume h: 0 ∣ a
+  Since 0 ∣ a we get k such that hk: a = 0*k
+  Calc
+    a = 0*k  since a = 0*k
+    _ = 0    by computation
+  Let's now prove that a = 0 → 0 ∣ a
+  Assume h2: a = 0
+  Let's prove that ∃ k, a = 0*k
+  Let's prove that 0 works: a = 0*0
+  Calc
+    a = 0    since a = 0
+    _ = 0*0  by computation
 QED
 
 /-
@@ -424,7 +454,8 @@ Exercise "04.11 Rewriting a statement to change the goal before concluding."
   Assume: (h : P ⇔ R) (h' : P)
   Conclusion: R
 Proof:
-  sorry
+  Since P ↔ R it suffices to prove that P
+  We conclude by hypothesis
 QED
 
 /-

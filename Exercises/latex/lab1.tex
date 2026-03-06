@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\begin{document}
+
+\noindent
+\textbf{Course MA 207 2026} \\
+\textbf{Lab 1 : Exercises f01 and f02} \\
+\textbf{Name:} Miroojin Bakshi \\
+\textbf{Email:} miroojinb@iisc.ac.in \\
+\textbf{SR NO:} 25023
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent \textbf{Exercise 01.1} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Conclusion:} $(a + b)^3 + (a - b)^3 = 6ab^2 + 2a^3$ \\
+\textit{Proof:} We expand the cubic terms on the LHS:
+\begin{align*}
+(a + b)^3 + (a - b)^3 &= (a^3 + 3a^2b + 3ab^2 + b^3) + (a^3 - 3a^2b + 3ab^2 - b^3) \\
+&= 2a^3 + 6ab^2 \\
+&= 6ab^2 + 2a^3
+\end{align*}
+\qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.2} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Assume:} $a = -b$ \\
+\textbf{Conclusion:} $b + b(a + b) = b$ \\
+\textit{Proof:}
+\begin{align*}
+b + b(a + b) &= b + b(-b + b) & \text{(since } a = -b) \\
+&= b + b(0) = b
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.3} \\
+\textbf{Given:} $a, b, c \in \mathbb{R}$ \\
+\textbf{Assume:} $a = -b$, $b + c = 0$ \\
+\textbf{Conclusion:} $b(a - c) = 0$ \\
+\textit{Proof:}
+\begin{align*}
+b(a - c) &= b(-b - c) & \text{(since } a = -b) \\
+&= b(-(b + c)) & \text{(by factoring)} \\
+&= b(-0) & \text{(since } b + c = 0) \\
+&= 0
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.4} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Assume:} $b \le a$ \\
+\textbf{Conclusion:} $a + b \le 2a$ \\
+\textit{Proof:}
+\begin{align*}
+a + b &\le a + a & \text{(since } b \le a \text{)} \\
+&= 2a
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.5} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Assume:} $a + b \le 3$ \\
+\textbf{Conclusion:} $2a + b \le a + 3$ \\
+\textit{Proof:} We can rewrite $2a + b$ as $a + (a + b)$:
+\begin{align*}
+2a + b &= a + a + b \\
+&\le a + 3 & \text{(since } a + b \le 3)
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.6} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Assume:} $2a + b \le 3$, $a < 5$ \\
+\textbf{Conclusion:} $3a + b < 8$ \\
+\textit{Proof:}
+\begin{align*}
+3a + b &= a + (2a + b) \\
+&\le a + 3 & \text{(since } 2a + b \le 3) \\
+&< 5 + 3 & \text{(since } a < 5) \\
+&= 8
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 01.7} \\
+\textbf{Given:} $a, b \in \mathbb{R}$ \\
+\textbf{Assume:} $a + b \le 2$, $a \ge 0$ \\
+\textbf{Conclusion:} $a(a + b) + a \le 3a$ \\
+\textit{Proof:} Since $a \ge 0$, multiplying the inequality $a+b \le 2$ by $a$ doesn't flip the inequality:
+\begin{align*}
+a(a + b) + a &\le a(2) + a \\
+&= 3a
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 02.1} \\
+\textbf{Given:} $f(x) = x^3$ \\
+\textbf{Conclusion:} $f$ is odd \\
+\textit{Proof:} We check the definition of an odd function, $f(-x) = -f(x)$:
+\[ (-x)^3 = (-1)^3 \cdot x^3 = -x^3 \]
+Thus, the function is odd. \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 02.2} \\
+\textbf{Given:} $f : \mathbb{R} \to \mathbb{R}$ \\
+\textbf{Assume:} $f$ is odd \\
+\textbf{Conclusion:} $f(-3) = -f(3)$ \\
+\textit{Proof:} By the definition of an odd function, $f(-x) = -f(x)$ for all $x$. Substituting $x = 3$ gives us $f(-3) = -f(3)$. \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 02.3} \\
+\textbf{Given:} $f, g : \mathbb{R} \to \mathbb{R}$ \\
+\textbf{Assume:} $f$ is even \\
+\textbf{Conclusion:} $(g \circ f)$ is even \\
+\textit{Proof:} Let $x \in \mathbb{R}$.
+\begin{align*}
+(g \circ f)(-x) &= g(f(-x)) \\
+&= g(f(x)) & \text{(since } f \text{ is even)} \\
+&= (g \circ f)(x)
+\end{align*} \qed
+
+\bigskip
+
+\noindent \textbf{Exercise 02.4} \\
+\textbf{Given:} $f, g : \mathbb{R} \to \mathbb{R}$ \\
+\textbf{Assume:} $f$ is odd, $g$ is odd \\
+\textbf{Conclusion:} $(g \circ f)$ is odd \\
+\textit{Proof:} Let $x \in \mathbb{R}$.
+\begin{align*}
+(g \circ f)(-x) &= g(f(-x)) \\
+&= g(-f(x)) & \text{(since } f \text{ is odd)} \\
+&= -g(f(x)) & \text{(since } g \text{ is odd)} \\
+&= -(g \circ f)(x)
+\end{align*} \qed
+
+\end{document}
